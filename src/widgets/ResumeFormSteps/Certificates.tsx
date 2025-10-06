@@ -34,11 +34,11 @@ const CertificatesForm: React.FunctionComponent = () => {
   const handleAddCertificate = () => {
     setCertificates([
       ...certificates,
-      { 
-        id: uuidv4(), 
-        title: "", 
-        issuer: "", 
-        date: "" 
+      {
+        id: uuidv4(),
+        title: "",
+        issuer: "",
+        date: "",
       },
     ]);
   };
@@ -49,8 +49,14 @@ const CertificatesForm: React.FunctionComponent = () => {
     updateCertificates(resume.id, updated);
   };
 
-  const handleChange = (id: string, field: keyof Certificate, value: string) => {
-    const updated = certificates.map((c) => c.id === id ? { ...c, [field]: value } : c );
+  const handleChange = (
+    id: string,
+    field: keyof Certificate,
+    value: string
+  ) => {
+    const updated = certificates.map((c) =>
+      c.id === id ? { ...c, [field]: value } : c
+    );
     setCertificates(updated);
     updateCertificates(resume.id, updated);
   };
@@ -61,7 +67,9 @@ const CertificatesForm: React.FunctionComponent = () => {
 
   return (
     <div className="p-6 max-w-3xl mx-auto bg-white shadow rounded">
-      <h2 className="text-xl font-bold mb-4">Step 7: Certificates (Optional)</h2>
+      <h2 className="text-xl font-bold mb-4">
+        Step 7: Certificates (Optional)
+      </h2>
       <p className="text-gray-600 mb-6">
         Add your certifications if you have any. Otherwise, you can skip.
       </p>
