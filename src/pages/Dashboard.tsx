@@ -15,7 +15,7 @@ const Dashboard = () => {
 
   const handleCreate = (title: string) => {
     const newResume = addResume(title);
-    navigate(`/editor/${newResume.id}`);
+    navigate(`/editor/${newResume.id}/personal-info`);
     setIsModalOpen(false);
   };
 
